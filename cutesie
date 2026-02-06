@@ -1,0 +1,73 @@
+#include <iostream>
+#include <thread>
+#include <chrono>
+#include <string>
+
+using namespace std;
+
+// delay function
+void wait(int ms) {
+    this_thread::sleep_for(chrono::milliseconds(ms));
+}
+
+// typing effect
+void typeText(string text, int speed = 50) {
+    for (char c : text) {
+        cout << c << flush;
+        wait(speed);
+    }
+    cout << endl;
+}
+
+// heart animation
+void heart() {
+    string h[7] = {
+        "  **   **  ",
+        " ***** ***** ",
+        "*************",
+        " *********** ",
+        "  *********  ",
+        "    *****    ",
+        "      *      "
+    };
+
+    for (int i = 0; i < 3; i++) {
+        system("cls"); // use "clear" if you're on Linux/Mac
+        for (int j = 0; j < 7; j++) {
+            cout << h[j] << endl;
+        }
+        wait(400);
+    }
+}
+
+int main() {
+    system("cls");
+
+    heart();
+
+    typeText("\nHey...");
+    wait(600);
+    typeText("I have something important to ask you");
+    wait(800);
+
+    typeText("\nWill you be my Valentine?");
+    cout << "\nType YES or NO: ";
+
+    string answer;
+    cin >> answer;
+
+    system("cls");
+
+    if (answer == "YES" || answer == "yes" || answer == "Yes") {
+        heart();
+        typeText("\nYAYYYYY!!! 🥰💖");
+        typeText("You just made my day!");
+        typeText("Happy Valentine's Day 💝");
+    } else {
+        typeText("\nOh 😔");
+        typeText("That's okay...");
+        typeText("You're still awesome 💛");
+    }
+
+    return 0;
+}
